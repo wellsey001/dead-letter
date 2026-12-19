@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Dead Letter</string>
+    <color name="ic_launcher_background">#FFFF8C7A</color>
+    <color name="launch_background">#FFF4F7FB</color>
+    <style name="Theme.DeadLetter" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+    </style>
+</resources>
