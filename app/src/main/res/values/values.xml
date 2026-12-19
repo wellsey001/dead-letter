@@ -4,5 +4,8 @@
     <color name="launch_background">#FFF4F7FB</color>
     <style name="Theme.DeadLetter" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch_background</item>
+        <!-- Android's own launch screen: plain, in the colour the opening animation starts on -->
+        <item name="android:windowSplashScreenBackground">#FFFF8C7A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
     </style>
 </resources>

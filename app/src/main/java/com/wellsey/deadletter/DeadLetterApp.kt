@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        Opening.play(this, savedInstanceState, R.raw.opening, 0xFFFF8C7A.toInt())
         setContent { DeadLetterTheme { DeadLetterUi() } }
     }
 }
