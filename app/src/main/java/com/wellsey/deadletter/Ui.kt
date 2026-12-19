@@ -465,6 +465,15 @@ private fun SettingsSheet(ready: Boolean, onClose: () -> Unit) {
                 Switch(keepSaved, { Store.setKeepSaved(it) })
             }
             Spacer(Modifier.height(20.dp))
+            var opening by remember { mutableStateOf(Opening.isOn(ctx)) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("Opening animation", fontWeight = FontWeight.SemiBold)
+                    Text("Plays when you open Dead Letter", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(opening, { opening = it; Opening.setOn(ctx, it) })
+            }
+            Spacer(Modifier.height(20.dp))
             HorizontalDivider()
             Spacer(Modifier.height(16.dp))
             Text("Signed in as $account", fontWeight = FontWeight.SemiBold)
