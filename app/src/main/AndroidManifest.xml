@@ -3,6 +3,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <queries>
+        <package android:name="com.wellsey.knockoff" />
+    </queries>
+
     <application
         android:name=".DeadLetterApp"
         android:allowBackup="false"
@@ -21,5 +25,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- The link with Knock-Off: backups, the shared look, search and crash reports. It checks the caller is Knock-Off. -->
+        <provider
+            android:name="com.wellsey.deadletter.Suite"
+            android:authorities="com.wellsey.deadletter.suite"
+            android:exported="true"
+            android:initOrder="1000" />
     </application>
 </manifest>

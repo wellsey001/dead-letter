@@ -66,8 +66,13 @@ private val dark = darkColorScheme(
 )
 
 @Composable
-fun DeadLetterTheme(content: @Composable () -> Unit) =
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) dark else light, content = content)
+fun DeadLetterTheme(content: @Composable () -> Unit) {
+    val night = isSystemInDarkTheme()
+    // The accent picked for every app in Knock-Off, if there is one
+    val accent = Suite.accent(androidx.compose.ui.platform.LocalContext.current)
+    val base = if (night) dark else light
+    MaterialTheme(colorScheme = if (accent == 0) base else base.copy(primary = Color(Suite.tuned(accent, night))), content = content)
+}
 
 /** The red and blue airmail edge. It's also the progress bar: [progress] is how much is filled, null for a plain edge. */
 @Composable
