@@ -1,6 +1,6 @@
 package com.wellsey.deadletter
 
-import android.app.Application
+import androidx.compose.foundation.layout.fillMaxSizeandroid.app.Application
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -25,7 +25,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Opening.play(this, savedInstanceState, R.raw.opening, 0xFFFF8C7A.toInt())
-        setContent { DeadLetterTheme { DeadLetterUi() } }
+        setContent {
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) { DeadLetterTheme {
+com.wellsey.deadletter.SeasonalTheme { DeadLetterUi() }
+} 
+            com.wellsey.deadletter.SeasonalLayer()
+        }
+    }
     }
 }
 

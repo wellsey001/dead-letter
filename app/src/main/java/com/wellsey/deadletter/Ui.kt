@@ -451,6 +451,8 @@ private fun SettingsSheet(ready: Boolean, onClose: () -> Unit) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 24.dp)) {
             Text("Settings", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(16.dp))
+            com.wellsey.deadletter.SeasonalSetting()
+            Spacer(Modifier.height(8.dp))
             Text("How far back to look", fontWeight = FontWeight.SemiBold)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Range.entries.forEach { r -> FilterChip(range == r, { Store.setRange(r) }, { Text(r.label) }) }
