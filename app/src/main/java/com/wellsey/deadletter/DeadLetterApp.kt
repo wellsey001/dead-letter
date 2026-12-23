@@ -1,6 +1,7 @@
 package com.wellsey.deadletter
 
-import androidx.compose.foundation.layout.fillMaxSizeandroid.app.Application
+import androidx.compose.foundation.layout.fillMaxSize
+import android.app.Application
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
