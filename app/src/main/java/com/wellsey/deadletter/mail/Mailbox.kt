@@ -148,6 +148,28 @@ class Mailbox(private val imap: Imap, private val beat: () -> Unit = {}) : Close
         return total
     }
 
+    /**
+     * Trip bookings in recent emails. Only emails whose subject looks like a booking are opened, the newest 80,
+     * and only the machine-readable booking details in them are read.
+     */
+    fun bookings(progress: (Int, Int) -> Unit): List<Booking> {
+        imap.select(all)
+        val words = "booking OR reservation OR confirmation OR confirmed OR itinerary OR ticket OR tickets OR e-ticket OR flight OR hotel OR stay OR trip OR journey"
+        val uids = imap.search("newer_than:1y -in:sent -in:drafts subject:($words)").sortedDescending().take(80)
+        val found = ArrayList<Booking>()
+        var done = 0
+        progress(0, uids.size)
+        for (batch in uids.chunked(10)) {
+            beat()
+            imap.fetch(batch, "UID BODY.PEEK[]<0.600000>") { _, m ->
+                runCatching { found += Bookings.read(m["BODY"] as? String ?: "") }
+            }
+            done += batch.size
+            progress(done, uids.size)
+        }
+        return found
+    }
+
     private fun flag(m: Map<String, Any?>, name: String) = (m["FLAGS"] as? List<*>)?.any { (it as? String).equals(name, true) } == true
 
     /** Starred, or given a label of your own. Gmail's built-in labels start with a backslash. */
