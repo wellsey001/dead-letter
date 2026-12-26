@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <queries>
+        <package android:name="com.wellsey.wherenext" />
         <package android:name="com.wellsey.knockoff" />
     </queries>
 
@@ -23,6 +24,16 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Travel bookings found in your mail. Where Next? opens this to bring them into a trip. -->
+        <activity
+            android:name=".BookingsActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.wellsey.deadletter.BOOKINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
         <!-- The link with Knock-Off: backups, the shared look, search and crash reports. It checks the caller is Knock-Off. -->

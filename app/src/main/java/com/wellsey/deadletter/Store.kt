@@ -225,6 +225,9 @@ object Store {
         else -> "Something went wrong: ${e.message ?: e.javaClass.simpleName}"
     }
 
+    /** Looks through recent mail for trip bookings. Blocking, so call it off the main thread. */
+    fun bookings(beat: () -> Unit, progress: (Int, Int) -> Unit): List<com.wellsey.deadletter.mail.Booking> = open(beat).use { it.bookings(progress) }
+
     private fun open(beat: () -> Unit) = Mailbox.open(vault.email ?: throw LoginRefused(""), vault.password() ?: throw LoginRefused(""), beat)
 
     // Decisions

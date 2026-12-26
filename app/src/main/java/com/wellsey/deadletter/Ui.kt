@@ -467,6 +467,11 @@ private fun SettingsSheet(ready: Boolean, onClose: () -> Unit) {
                 Switch(keepSaved, { Store.setKeepSaved(it) })
             }
             Spacer(Modifier.height(20.dp))
+            Text("Travel bookings", fontWeight = FontWeight.SemiBold)
+            Text("Finds flights, hotels, trains and tickets in your mail, to add to Where Next?", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FilledTonalButton(onClick = { onClose(); ctx.startActivity(Intent(ctx, BookingsActivity::class.java)) }, enabled = ready) { Text("Find bookings") }
+            Spacer(Modifier.height(20.dp))
             var opening by remember { mutableStateOf(Opening.isOn(ctx)) }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
